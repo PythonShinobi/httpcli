@@ -1,6 +1,7 @@
 import click
 
-from .commands.get import execute
+from .commands.get import execute_get
+from .commands.post import execute_post
 
 @click.group(
         help="HTTPCLI - A command-line tool for communicating with HTTP servers."
@@ -26,7 +27,34 @@ def get(url: str) -> None:
     Returns:
         None
     """
-    execute(url)
+    execute_get(url)
+
+@cli.command(help="Send an HTTP POST request.")
+@click.argument("url")
+@click.option(
+    "--json",
+    "json_data",
+    help="JSON data to send in the request body."
+)
+def post(url: str, json_data: str | None) -> None:
+    """
+    Handle the 'post' command.
+
+    Accepts a URL and optional JSON data from the command
+    line and delegates the request execution to the POST
+    command handler.
+
+    Args:
+        url (str):
+            The URL to which the POST request will be sent.
+
+        json_data (str | None):
+            A JSON string to include in the request body.
+
+    Returns:
+        None
+    """
+    execute_post(url, json_data)
 
 if __name__ == "__main__":
     cli()

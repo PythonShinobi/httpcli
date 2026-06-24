@@ -3,7 +3,7 @@ from ..core.output import print_response
 
 client = HTTPClient()
 
-def execute(url: str) -> None:
+def execute_get(url: str) -> None:
     """
     Execute the GET command.
 

@@ -36,3 +36,32 @@ class HTTPClient:
                 The response object returned by the server.
         """
         return requests.get(url, **kwargs)
+
+    def post(self, url: str, **kwargs) -> requests.Response:
+        """
+        Send an HTTP POST request.
+    
+        This method acts as a wrapper around
+        requests.post() and forwards any additional
+        keyword arguments to the requests library.
+    
+        Args:
+            url (str):
+                The target URL.
+    
+            **kwargs:
+                Additional arguments passed directly to
+                requests.post(), such as:
+    
+                - json
+                - data
+                - headers
+                - timeout
+                - cookies
+                - auth
+    
+        Returns:
+            requests.Response:
+                The response returned by the server.
+        """
+        return requests.post(url, **kwargs)
