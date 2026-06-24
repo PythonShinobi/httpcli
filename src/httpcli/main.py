@@ -1,13 +1,15 @@
 import click
 
-from commands.get import execute
+from .commands.get import execute
 
-@click.group()
+@click.group(
+        help="HTTPCLI - A command-line tool for communicating with HTTP servers."
+)
 def cli():
     """Main command group."""
     pass
 
-@cli.command()  # Register the function below as a command inside the cli group.
+@cli.command(help="Send an HTTP GET request to a URL.")  # Register the function below as a command inside the cli group.
 @click.argument("url")  # This command expects one argument called url.
 def get(url: str) -> None:
     """

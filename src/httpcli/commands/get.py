@@ -1,5 +1,5 @@
-from core.client import HTTPClient
-from core.output import print_response
+from ..core.client import HTTPClient
+from ..core.output import print_response
 
 client = HTTPClient()
 
