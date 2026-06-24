@@ -1,0 +1,38 @@
+# This file sends HTTP requests
+import requests
+from requests import Response
+
+class HTTPClient:
+    """
+    A simple HTTP client responsible for sending HTTP requests.
+
+    This class acts as a wrapper around the requests library and
+    provides methods for communicating with HTTP and HTTPS servers.
+    Additional methods such as POST, PUT, PATCH, and DELETE can be
+    added as the application grows.
+    """
+
+    def get(self, url: str, **kwargs) -> Response:
+        """
+        Send an HTTP GET request to the specified URL.
+
+        Args:
+            url (str):
+                The URL to which the GET request will be sent.
+
+            **kwargs:
+                Additional keyword arguments passed directly to
+                requests.get(). Examples include:
+
+                - headers
+                - params
+                - timeout
+                - cookies
+                - auth
+                - verify
+
+        Returns:
+            requests.Response:
+                The response object returned by the server.
+        """
+        return requests.get(url, **kwargs)
