@@ -4,12 +4,98 @@ from .commands.get import execute_get
 from .commands.post import execute_post
 from .commands.put import execute_put
 
+HELP_CATEGORIES = {
+    "http": [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+    ],
+    "auth": [
+        "basic",
+        "bearer",
+        "api-key",
+    ],
+    "output": [
+        "--raw-request",
+        "--raw-response",
+        "--save",
+    ],
+    "security": [
+        "headers",
+        "cookies",
+        "cors",
+        "jwt",
+    ]
+}
+
+def print_help_category(category: str):
+
+    category = category.lower()
+
+    if category not in HELP_CATEGORIES:
+        click.echo(
+            f"Unknown help category: {category}"
+        )
+        return
+
+    click.echo(
+        f"{category.upper()} OPTIONS\n"
+    )
+
+    for item in HELP_CATEGORIES[category]:
+        click.echo(f"  {item}")
+
+def print_help_categories() -> None:
+    """
+    Display all available help categories.
+    """
+    click.echo("Available help categories:\n")
+
+    for category in sorted(HELP_CATEGORIES):
+        click.echo(f"  {category}")
+
+    click.echo(
+        "\nUse:\n"
+        "  http --help-category <category>\n"
+        "\nExample:\n"
+        "  http --help-category http"
+    )
+
 @click.group(
+    invoke_without_command=True,
     help="HTTPCLI - A command-line tool for communicating with HTTP servers."
 )
-def cli():
+@click.version_option(
+    version="0.1.0",
+    prog_name="http"
+)
+@click.option(
+    "--help-category",
+    type=str,
+    help="Show help for a specific category."
+)
+@click.option(
+    "--help-categories",
+    is_flag=True,
+    help="List all available help categories."
+)
+@click.pass_context
+def cli(ctx, help_category, help_categories):
     """Main command group."""
-    pass
+    if help_category:
+        print_help_category(help_category)
+        ctx.exit()
+
+    if help_categories:
+        print_help_categories()
+        ctx.exit()
+
+    if ctx.invoked_subcommand is None:
+        click.echo(
+            "http: try 'http --help' for more information"
+        )
 
 @cli.command(help="Send an HTTP GET request to a URL.")  # Register the function below as a command inside the cli group.
 @click.argument("url")  # This command expects one argument called url.
