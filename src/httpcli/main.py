@@ -2,9 +2,10 @@ import click
 
 from .commands.get import execute_get
 from .commands.post import execute_post
+from .commands.put import execute_put
 
 @click.group(
-        help="HTTPCLI - A command-line tool for communicating with HTTP servers."
+    help="HTTPCLI - A command-line tool for communicating with HTTP servers."
 )
 def cli():
     """Main command group."""
@@ -55,6 +56,36 @@ def post(url: str, json_data: str | None) -> None:
         None
     """
     execute_post(url, json_data)
+
+@cli.command(help="Send an HTTP PUT request.")
+@click.argument("url")
+@click.option(
+    "--json",
+    "json_data",
+    help="JSON data to send in the request body."
+)
+def put(url: str, json_data: str | None) -> None:
+    """
+    Handle the 'put' command.
+
+    Accepts a URL and optional JSON data from the command
+    line and sends an HTTP PUT request to the specified
+    server resource.
+
+    Args:
+        url (str):
+            The URL to which the PUT request will be sent.
+
+        json_data (str | None):
+            A JSON string to include in the request body.
+            If None, the request is sent without a JSON
+            payload.
+
+    Returns:
+        None
+    """
+    execute_put(url, json_data)
+
 
 if __name__ == "__main__":
     cli()
