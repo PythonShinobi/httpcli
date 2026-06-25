@@ -1,9 +1,17 @@
 from ..core.client import HTTPClient
 from ..core.output import print_response
+from ..core.raw import (
+    print_raw_request,
+    print_raw_response
+)
 
 client = HTTPClient()
 
-def execute_get(url: str) -> None:
+def execute_get(
+    url: str,
+    raw_request: bool = False,
+    raw_response: bool = False
+) -> None:
     """
     Execute the GET command.
 
@@ -18,4 +26,11 @@ def execute_get(url: str) -> None:
         None
     """
     response = client.get(url)
-    print_response(response)
+
+    if raw_request:
+        print_raw_request(response.request)
+
+    if raw_response:
+        print_raw_response(response)
+    else:
+        print_response(response)

@@ -13,7 +13,21 @@ def cli():
 
 @cli.command(help="Send an HTTP GET request to a URL.")  # Register the function below as a command inside the cli group.
 @click.argument("url")  # This command expects one argument called url.
-def get(url: str) -> None:
+@click.option(
+    "--raw-request",
+    is_flag=True,
+    help="Display the raw HTTP request."
+)
+@click.option(
+    "--raw-response",
+    is_flag=True,
+    help="Display the raw HTTP response."
+)
+def get(
+    url: str,
+    raw_request: bool,
+    raw_response: bool
+) -> None:
     """
     Handle the 'get' command.
 
@@ -28,7 +42,11 @@ def get(url: str) -> None:
     Returns:
         None
     """
-    execute_get(url)
+    execute_get(
+        url,
+        raw_request,
+        raw_response
+    )
 
 @cli.command(help="Send an HTTP POST request.")
 @click.argument("url")
