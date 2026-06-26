@@ -3,6 +3,10 @@ import click
 from .commands.get import execute_get
 from .commands.post import execute_post
 from .commands.put import execute_put
+from .core.output import (
+    print_help_category, 
+    print_help_categories
+)
 
 HELP_CATEGORIES = {
     "http": [
@@ -30,39 +34,6 @@ HELP_CATEGORIES = {
     ]
 }
 
-def print_help_category(category: str):
-
-    category = category.lower()
-
-    if category not in HELP_CATEGORIES:
-        click.echo(
-            f"Unknown help category: {category}"
-        )
-        return
-
-    click.echo(
-        f"{category.upper()} OPTIONS\n"
-    )
-
-    for item in HELP_CATEGORIES[category]:
-        click.echo(f"  {item}")
-
-def print_help_categories() -> None:
-    """
-    Display all available help categories.
-    """
-    click.echo("Available help categories:\n")
-
-    for category in sorted(HELP_CATEGORIES):
-        click.echo(f"  {category}")
-
-    click.echo(
-        "\nUse:\n"
-        "  http --help-category <category>\n"
-        "\nExample:\n"
-        "  http --help-category http"
-    )
-
 @click.group(
     invoke_without_command=True,
     help="HTTPCLI - A command-line tool for communicating with HTTP servers."
@@ -74,7 +45,7 @@ def print_help_categories() -> None:
 @click.option(
     "--help-category",
     type=str,
-    help="Show help for a specific category."
+    help="Show commands and options in a help category (e.g. http, auth, security)."
 )
 @click.option(
     "--help-categories",
@@ -85,11 +56,11 @@ def print_help_categories() -> None:
 def cli(ctx, help_category, help_categories):
     """Main command group."""
     if help_category:
-        print_help_category(help_category)
+        print_help_category(help_category, click, HELP_CATEGORIES)
         ctx.exit()
 
     if help_categories:
-        print_help_categories()
+        print_help_categories(click, HELP_CATEGORIES)
         ctx.exit()
 
     if ctx.invoked_subcommand is None:

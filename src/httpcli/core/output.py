@@ -42,14 +42,14 @@ def print_response(response: Response) -> None:
         f"{response.elapsed.total_seconds()}s"
     )
 
-    console.print(f"\n[{color}]Headers[/{color}]")
+    console.print(f"\n[{color}]Response-Headers:[/{color}]")
 
     for key, value in response.headers.items():
         console.print(
             f"{key}: {value}"
         )
 
-    console.print(f"\n[{color}]Body[/{color}]")
+    console.print(f"\n[{color}]Body:[/{color}]")
     console.print(response.text)
 
 def get_status_color(status_code: int) -> str:
@@ -82,3 +82,38 @@ def get_status_color(status_code: int) -> str:
 
     else:
         return "bold red"
+
+def print_help_category(category: str, click, HELP_CATEGORIES) -> None:
+
+    category = category.lower()
+
+    if category not in HELP_CATEGORIES:
+        click.echo(
+            f"Unknown help category: {category}"
+        )
+        return
+    
+    print()
+
+    click.echo(
+        f"{category.upper()} OPTIONS:\n"
+    )
+
+    for item in HELP_CATEGORIES[category]:
+        click.echo(f"  {item}")
+
+def print_help_categories(click, HELP_CATEGORIES) -> None:
+    """
+    Display all available help categories.
+    """
+    click.echo("Available help categories:\n")
+
+    for category in sorted(HELP_CATEGORIES):
+        click.echo(f"  {category}")
+
+    click.echo(
+        "\nUse:\n"
+        "  http --help-category <category>\n"
+        "\nExample:\n"
+        "  http --help-category http"
+    )

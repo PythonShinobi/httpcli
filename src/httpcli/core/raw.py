@@ -9,7 +9,7 @@ def print_raw_request(request: PreparedRequest) -> None:
     Print the raw HTTP request.
     """
 
-    console.print("\n[cyan]Raw Request[/cyan]")
+    console.print("\n[cyan]RAW REQUEST:[/cyan]")
 
     # Request line
     console.print(
@@ -22,7 +22,7 @@ def print_raw_request(request: PreparedRequest) -> None:
 
     # Body
     if request.body:
-        console.print()
+        console.print("\n[cyan]BODY:[/cyan]")
         console.print(request.body)
 
 
@@ -31,7 +31,7 @@ def print_raw_response(response: Response) -> None:
     Print the raw HTTP response.
     """
 
-    console.print("\n[cyan]Raw Response[/cyan]")
+    console.print("\n[cyan]RAW RESPONSE:[/cyan]")
 
     # Status line
     console.print(
@@ -43,5 +43,5 @@ def print_raw_response(response: Response) -> None:
         console.print(f"{key}: {value}")
 
     # Body
-    console.print()
+    console.print("\n[cyan]BODY:[cyan]")
     console.print(response.text)

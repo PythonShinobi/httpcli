@@ -32,5 +32,6 @@ def execute_get(
 
     if raw_response:
         print_raw_response(response)
-    else:
+
+    if not raw_request and not raw_response:
         print_response(response)
