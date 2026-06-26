@@ -1,6 +1,6 @@
 # This file sends HTTP requests
 import requests
-from requests import Response
+from requests import Response, Session
 
 class HTTPClient:
     """
@@ -11,6 +11,12 @@ class HTTPClient:
     Additional methods such as POST, PUT, PATCH, and DELETE can be
     added as the application grows.
     """
+
+    def __init__(self):
+        self.session = Session()
+        self.session.headers.update({
+            "User-Agent": "HTTPCLI/0.1 (+https://github.com/PythonShinobi/httpcli)"
+        })
 
     def get(self, url: str, **kwargs) -> Response:
         """
@@ -35,7 +41,7 @@ class HTTPClient:
             requests.Response:
                 The response object returned by the server.
         """
-        return requests.get(url, **kwargs)
+        return self.session.get(url, **kwargs)
 
     def post(self, url: str, **kwargs) -> Response:
         """
@@ -64,7 +70,7 @@ class HTTPClient:
             requests.Response:
                 The response returned by the server.
         """
-        return requests.post(url, **kwargs)
+        return self.session.post(url, **kwargs)
 
     def put(self, url: str, **kwargs) -> Response:
         """
@@ -81,4 +87,4 @@ class HTTPClient:
             Response:
                 The server's response.
         """
-        return requests.put(url, **kwargs)
+        return self.session.put(url, **kwargs)
